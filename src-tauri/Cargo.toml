@@ -1,0 +1,24 @@
+[package]
+name = "nga-viewer"
+version = "0.1.0"
+description = "NGA论坛用户动态查看器"
+authors = ["you"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-store = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["cookies", "gzip", "json"] }
+encoding_rs = "0.8"
+scraper = "0.19"
+tokio = { version = "1", features = ["full"] }
+regex = "1"
+chrono = "0.4"
+url = "2"
