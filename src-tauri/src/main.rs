@@ -6,6 +6,7 @@ mod api;
 mod parser;
 mod storage;
 mod commands;
+mod tray;
 
 use commands::*;
 use std::sync::Arc;
@@ -44,7 +45,7 @@ fn main() {
 
             #[cfg(desktop)]
             {
-                // Tray will be set up in a later task
+                tray::setup_tray(app)?;
             }
 
             Ok(())

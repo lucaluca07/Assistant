@@ -1,0 +1,1 @@
+NGA icon placeholder - replace with actual .png/.icns files
