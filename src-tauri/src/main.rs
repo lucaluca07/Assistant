@@ -3,6 +3,7 @@
 
 mod models;
 mod api;
+mod parser;
 
 fn main() {
     tauri::Builder::default()
