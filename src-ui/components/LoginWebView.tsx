@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
 import { useAppStore } from '../lib/store';
-import { setAuthCookie, setAuth } from '../lib/bindings';
+import { setAuthCookie } from '../lib/bindings';
 import { X } from 'lucide-react';
 
 interface LoginWebViewProps {
