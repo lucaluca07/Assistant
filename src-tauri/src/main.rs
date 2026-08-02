@@ -7,9 +7,11 @@ mod parser;
 mod storage;
 mod commands;
 mod tray;
+mod trading;
+mod trading_commands;
 
 use commands::*;
-use std::sync::Arc;
+use std::{path::PathBuf, sync::Arc};
 use tauri::Manager;
 
 fn main() {
@@ -33,6 +35,18 @@ fn main() {
 
             let storage = Arc::new(storage::Storage::new(store_path));
             let api = Arc::new(api::NGAApiClient::new());
+            let trading_path = app_handle
+                .path()
+                .app_data_dir()
+                .map(|mut p: PathBuf| {
+                    p.push("trading.sqlite3");
+                    p
+                })
+                .unwrap_or_else(|_| {
+                    let mut p = PathBuf::from(".");
+                    p.push("trading.sqlite3");
+                    p
+                });
 
             if let Some(cookie) = storage.get_auth_cookie() {
                 api.set_auth_cookie(&cookie);
@@ -42,6 +56,8 @@ fn main() {
             }
 
             app.manage(AppState { api, storage });
+            let trading_repository = Arc::new(trading::TradingRepository::open(trading_path)?);
+            app.manage(trading::TradingState { repository: trading_repository });
 
             #[cfg(desktop)]
             {
@@ -62,7 +78,14 @@ fn main() {
             remove_monitored_user,
             get_refresh_interval,
             set_refresh_interval,
-            get_login_status
+            get_login_status,
+            trading_commands::trading_get_status,
+            trading_commands::trading_create_account,
+            trading_commands::trading_get_positions,
+            trading_commands::trading_preflight_trade,
+            trading_commands::trading_save_trade,
+            trading_commands::trading_get_sell_proposal,
+            trading_commands::trading_save_sell_trade
         ]);
 
     app.run(tauri::generate_context!())
