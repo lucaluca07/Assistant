@@ -11,9 +11,11 @@
     "windows": [
       {
         "title": "NGA 用户动态",
-        "width": 480,
-        "height": 560,
-        "resizable": false,
+        "width": 900,
+        "height": 650,
+        "resizable": true,
+        "minWidth": 760,
+        "minHeight": 560,
         "visible": false,
         "decorations": true,
         "label": "main"
